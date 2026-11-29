@@ -12,17 +12,17 @@ class RegistryTests(unittest.TestCase):
         self.registry.register(Product("ABC-0003", "Bolt", 3, "parts"))
 
     def test_lookup(self):
-        self.assertEquals(self.registry["ABC-0002"].name, "Gadget")
+        self.assertEqual(self.registry["ABC-0002"].name, "Gadget")
 
     def test_duplicate_rejected(self):
-        with self.assertRaisesRegexp(KeyError, "duplicate"):
+        with self.assertRaisesRegex(KeyError, "duplicate"):
             self.registry.register(Product("ABC-0001", "Again", 1))
 
     def test_category_index(self):
-        self.assertEquals([p.sku for p in self.registry.in_category("parts")], ["ABC-0001", "ABC-0003"])
-        self.assertEquals(self.registry.categories(), ["devices", "parts"])
+        self.assertEqual([p.sku for p in self.registry.in_category("parts")], ["ABC-0001", "ABC-0003"])
+        self.assertEqual(self.registry.categories(), ["devices", "parts"])
 
     def test_mapping_protocol(self):
-        self.assertEquals(len(self.registry), 3)
-        self.assert_("ABC-0003" in self.registry)
-        self.assertEquals(list(self.registry.keys())[0], "ABC-0001")
+        self.assertEqual(len(self.registry), 3)
+        self.assertTrue("ABC-0003" in self.registry)
+        self.assertEqual(list(self.registry.keys())[0], "ABC-0001")
