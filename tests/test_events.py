@@ -8,13 +8,13 @@ class EventBusTests(unittest.TestCase):
         bus = EventBus()
         bus.subscribe("stock.low", lambda payload: "got %s" % payload)
         bus.subscribe("stock.low", lambda: "ping")
-        self.assertEquals(bus.publish("stock.low", "ABC-0001"), ["got ABC-0001", "ping"])
+        self.assertEqual(bus.publish("stock.low", "ABC-0001"), ["got ABC-0001", "ping"])
 
     def test_count(self):
         bus = EventBus()
         bus.subscribe("x", lambda: None)
-        self.assertEquals(bus.count("x"), 1)
-        self.assertEquals(bus.count("y"), 0)
+        self.assertEqual(bus.count("x"), 1)
+        self.assertEqual(bus.count("y"), 0)
 
     def test_non_callable_rejected(self):
         self.assertRaises(TypeError, EventBus().subscribe, "x", 42)
