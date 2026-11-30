@@ -1,9 +1,9 @@
 """Layered configuration store (defaults < file < overrides)."""
-import collections
+import collections.abc
 import json
 
 
-class ConfigStore(collections.MutableMapping):
+class ConfigStore(collections.abc.MutableMapping):
     """A dict-like view over several configuration layers."""
 
     def __init__(self, defaults=None):
@@ -11,7 +11,7 @@ class ConfigStore(collections.MutableMapping):
 
     def load_json(self, text):
         data = json.loads(text)
-        if not isinstance(data, collections.Mapping):
+        if not isinstance(data, collections.abc.Mapping):
             raise TypeError("configuration must be a JSON object")
         self._layers[1].update(data)
 
