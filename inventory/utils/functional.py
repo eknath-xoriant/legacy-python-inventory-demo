@@ -1,10 +1,10 @@
 """Functional helpers built on argument introspection."""
 import inspect
-from collections import Callable
+from collections.abc import Callable
 
 
 def arity(func):
-    return len(inspect.getargspec(func).args)
+    return len(inspect.getfullargspec(func).args)
 
 
 def curry(func):

@@ -17,16 +17,16 @@ class PluginTests(unittest.TestCase):
             return amount - context.get("points", 0)
 
     def test_names(self):
-        self.assertEquals(plugins.names(), ["loyalty", "ten_percent"])
+        self.assertEqual(plugins.names(), ["loyalty", "ten_percent"])
 
     def test_single_argument_plugin(self):
-        self.assertEquals(plugins.run("ten_percent", Decimal("100")), Decimal("90.0"))
+        self.assertEqual(plugins.run("ten_percent", Decimal("100")), Decimal("90.0"))
 
     def test_context_plugin(self):
-        self.assertEquals(plugins.run("loyalty", 50, {"points": 5}), 45)
+        self.assertEqual(plugins.run("loyalty", 50, {"points": 5}), 45)
 
     def test_bad_signature_rejected(self):
-        with self.assertRaisesRegexp(TypeError, "must take"):
+        with self.assertRaisesRegex(TypeError, "must take"):
             @plugins.register("broken")
             def broken():
                 return 0
