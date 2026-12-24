@@ -18,8 +18,8 @@ class StorageTests(unittest.TestCase):
         storage = JsonStorage(os.path.join(self.tmp, "nested", "products.json"))
         storage.save([Product("ABC-0001", "Widget", "2.50", "parts", ["x"])])
         loaded = storage.load()
-        self.assertEquals(len(loaded), 1)
-        self.assertEquals(loaded[0].tags, ["x"])
+        self.assertEqual(len(loaded), 1)
+        self.assertEqual(loaded[0].tags, ["x"])
 
     def test_missing_file(self):
-        self.assertEquals(JsonStorage(os.path.join(self.tmp, "none.json")).load(), [])
+        self.assertEqual(JsonStorage(os.path.join(self.tmp, "none.json")).load(), [])

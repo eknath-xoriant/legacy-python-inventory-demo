@@ -10,16 +10,16 @@ class StockLedgerTests(unittest.TestCase):
         self.ledger.receive("south", "ABC-0001", 5)
 
     def test_total_level(self):
-        self.assertEquals(self.ledger.level("ABC-0001"), 15)
+        self.assertEqual(self.ledger.level("ABC-0001"), 15)
 
     def test_ship(self):
         self.ledger.ship("north", "ABC-0001", 4)
-        self.assertEquals(self.ledger.level("ABC-0001", "north"), 6)
+        self.assertEqual(self.ledger.level("ABC-0001", "north"), 6)
 
     def test_ship_too_much(self):
-        with self.assertRaisesRegexp(ValueError, "insufficient"):
+        with self.assertRaisesRegex(ValueError, "insufficient"):
             self.ledger.ship("south", "ABC-0001", 99)
 
     def test_snapshot_skips_zero(self):
         self.ledger.ship("south", "ABC-0001", 5)
-        self.assertEquals(self.ledger.snapshot(), {"north": {"ABC-0001": 10}, "south": {}})
+        self.assertEqual(self.ledger.snapshot(), {"north": {"ABC-0001": 10}, "south": {}})

@@ -1,5 +1,5 @@
 """Convert nested structures to JSON-friendly data."""
-import collections
+import collections.abc
 from decimal import Decimal
 
 
@@ -8,10 +8,10 @@ def to_plain(value):
         return to_plain(value.to_dict())
     if isinstance(value, Decimal):
         return str(value)
-    if isinstance(value, collections.Mapping):
+    if isinstance(value, collections.abc.Mapping):
         return {str(k): to_plain(v) for k, v in value.items()}
-    if isinstance(value, collections.Set):
+    if isinstance(value, collections.abc.Set):
         return sorted(to_plain(v) for v in value)
-    if isinstance(value, collections.Sequence) and not isinstance(value, str):
+    if isinstance(value, collections.abc.Sequence) and not isinstance(value, str):
         return [to_plain(v) for v in value]
     return value

@@ -1,5 +1,5 @@
 """Stock levels per warehouse."""
-import collections
+import collections.abc
 
 
 class StockLedger(object):
@@ -25,7 +25,7 @@ class StockLedger(object):
     def snapshot(self):
         result = {}
         for warehouse, counter in self._levels.items():
-            if not isinstance(counter, collections.Mapping):
+            if not isinstance(counter, collections.abc.Mapping):
                 continue
             result[warehouse] = {sku: qty for sku, qty in counter.items() if qty}
         return result

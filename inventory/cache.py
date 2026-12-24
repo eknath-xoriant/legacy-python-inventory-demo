@@ -1,5 +1,6 @@
 """Small LRU cache used for price lookups."""
-from collections import OrderedDict, MutableMapping
+from collections import OrderedDict
+from collections.abc import MutableMapping
 
 
 class LRUCache(MutableMapping):
