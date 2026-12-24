@@ -17,13 +17,13 @@ class ReportTests(unittest.TestCase):
         self.ledger.receive("main", "ABC-0002", 2)
 
     def test_category_summary(self):
-        self.assertEquals(reports.category_summary(self.registry), {"devices": 1, "parts": 1})
+        self.assertEqual(reports.category_summary(self.registry), {"devices": 1, "parts": 1})
 
     def test_low_stock(self):
-        self.assertEquals(reports.low_stock(self.ledger, self.registry), ["ABC-0002"])
+        self.assertEqual(reports.low_stock(self.ledger, self.registry), ["ABC-0002"])
 
     def test_valuation(self):
-        self.assertEquals(reports.valuation(self.ledger, self.registry), Decimal("60.00"))
+        self.assertEqual(reports.valuation(self.ledger, self.registry), Decimal("60.00"))
 
     def test_flatten(self):
-        self.assertEquals(reports.flatten({"a": {"b": 1, "c": {"d": 2}}}), {"a.b": 1, "a.c.d": 2})
+        self.assertEqual(reports.flatten({"a": {"b": 1, "c": {"d": 2}}}), {"a.b": 1, "a.c.d": 2})

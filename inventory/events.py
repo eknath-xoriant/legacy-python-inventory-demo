@@ -1,5 +1,5 @@
 """Synchronous event bus."""
-import collections
+import collections.abc
 import inspect
 
 
@@ -8,14 +8,14 @@ class EventBus(object):
         self._handlers = collections.defaultdict(list)
 
     def subscribe(self, event, handler):
-        if not isinstance(handler, collections.Callable):
+        if not isinstance(handler, collections.abc.Callable):
             raise TypeError("handler must be callable")
         self._handlers[event].append(handler)
 
     def publish(self, event, payload=None):
         results = []
         for handler in self._handlers.get(event, []):
-            arity = len(inspect.getargspec(handler).args)
+            arity = len(inspect.getfullargspec(handler).args)
             results.append(handler(payload) if arity else handler())
         return results
 
