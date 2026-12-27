@@ -1,5 +1,6 @@
 """Product registry with category indexing."""
-from collections import OrderedDict, Mapping, defaultdict
+from collections import OrderedDict, defaultdict
+from collections.abc import Mapping
 
 
 class ProductRegistry(Mapping):
