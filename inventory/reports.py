@@ -1,5 +1,6 @@
 """Reporting over the registry and stock ledger."""
-from collections import Counter, Mapping
+from collections import Counter
+from collections.abc import Mapping
 
 
 def category_summary(registry):
